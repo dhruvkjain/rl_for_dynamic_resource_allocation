@@ -26,6 +26,18 @@ This project tackles three issues:
 2. **Ground evaluation in physics.** All scheduling decisions run inside **[EdgeSimPy](https://github.com/EdgeSimPy/EdgeSimPy)**, a discrete-event edge simulator, so power is measured in **watts (W)** and latency in **milliseconds (ms)** rather than abstract units.
 3. **Train without sharing raw data.** A **Federated Learning** layer (FedAvg) trains across 5 edge sites, and an **RL-based client selector** chooses which sites participate each round to cut communication while targeting the highest-signal sites.
 
+<br/>
+<br/>
+
+## Our Research Findings
+
+Mali et al. (Sensors 2025) compare BiLSTM-GRU against simple Best/First/Worst-Fit heuristics and measure **power *stability*** (variance across servers) - there the hybrid predictor wins. 
+
+We instead compare against a **learned DQN** and measure **mean power per task** - there DQN wins.
+
+<br/>
+<br/>
+
 ---
 
 ## System model
@@ -127,6 +139,9 @@ Six selector variants are compared: `random`, `dqn`, `ddqn`, `dueling_dqn`, `due
 
 ---
 
+<br/>
+<br/>
+
 ## Results
 
 ### Scheduler head-to-head (test set, 200 tasks)
@@ -153,12 +168,6 @@ The DQN learns a **balanced tier preference dynamically** and uses the least pow
 | FL + d4pg            | 0.56 | 0.96 | 119.14 | 49.56 |
 
 RL-based client selection matches or beats FedAvg-all on reward/SLA while using only **3 of 5 sites per round** and `ddqn` reaches the lowest power and latency overall.
-
-## How this relates to the source paper
-
-Mali et al. (Sensors 2025) compare BiLSTM-GRU against simple Best/First/Worst-Fit heuristics and measure **power *stability*** (variance across servers) - there the hybrid predictor wins. 
-
-We instead compare against a **learned DQN** and measure **mean power per task** - there DQN wins.
 
 ---
 
